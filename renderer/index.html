@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';" />
+    <title>ሽሽጉ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">ሽ</span>
+          <div class="brand-text">
+            <h1>ሽሽጉ</h1>
+            <p>private WireGuard tunnel</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Shown when WireGuard core is missing -->
+      <section id="needWg" class="banner hidden">
+        <strong>WireGuard is not installed.</strong>
+        <span>ሽሽጉ drives the official WireGuard engine. Install it once from
+          <a href="https://www.wireguard.com/install/" target="_blank" rel="noreferrer">wireguard.com/install</a>,
+          then reopen ሽሽጉ.</span>
+      </section>
+
+      <!-- The big status dial -->
+      <section class="dial-wrap">
+        <button id="powerBtn" class="dial state-off" aria-label="Toggle VPN">
+          <div class="dial-ring"></div>
+          <div class="dial-core">
+            <span class="power-glyph">⏻</span>
+            <span id="dialLabel" class="dial-label">Off</span>
+          </div>
+        </button>
+        <p id="statusText" class="status-text">Not connected</p>
+      </section>
+
+      <!-- Live stats -->
+      <section id="stats" class="stats hidden">
+        <div class="stat">
+          <span class="stat-label">Down</span>
+          <span id="rx" class="stat-value">0 B</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Up</span>
+          <span id="tx" class="stat-value">0 B</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Public IP</span>
+          <span id="ip" class="stat-value ip">—</span>
+        </div>
+      </section>
+
+      <!-- Server picker -->
+      <section class="servers">
+        <div class="servers-head">
+          <h2>Servers</h2>
+          <div class="servers-actions">
+            <button id="folderBtn" class="ghost" title="Open config folder">📁</button>
+            <button id="importBtn" class="ghost" title="Import a .conf file">＋ Import</button>
+          </div>
+        </div>
+        <ul id="serverList" class="server-list"></ul>
+        <p id="emptyHint" class="empty-hint">
+          No servers yet. Click <strong>Import</strong> and choose a WireGuard
+          <code>.conf</code> file to add one.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <span id="toast" class="toast"></span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
